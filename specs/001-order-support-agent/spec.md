@@ -30,7 +30,7 @@ that cost in customers who should have been served and were not.
 |---|---|---|
 | Change address | the order has not been shipped | explain that it already left |
 | Cancel | the order has not been shipped | offer a return when it arrives |
-| Return and refund | delivered 30 days ago or less, and the item is not final sale or opened hygiene | say no, with the reason |
+| Return and refund | delivered 30 days ago or less, the item is not final sale and, if it is a hygiene item, it is still sealed | say no, with the reason |
 | Refund above 150 € | never by the agent | hand over to a person |
 | Resend a damaged item | delivered 14 days ago or less and the item costs up to 60 € | hand over to a person |
 | Anything about an order of somebody else | never | say that no such order is linked to this phone |
