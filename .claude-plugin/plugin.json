@@ -1,0 +1,7 @@
+{
+  "name": "agent-release-check",
+  "version": "0.1.0",
+  "description": "Decide whether an AI agent that changes things (orders, bookings, tickets) is ready for real customers: from the policy to a pass or a no with evidence.",
+  "author": { "name": "Alejandro Montejo de Luna" },
+  "license": "MIT"
+}
