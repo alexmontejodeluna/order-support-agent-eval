@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "results"
 TURNS = 6  # messages of the customer, buttons included
 COMBINATIONS = [Controls(*on) for on in itertools.product((False, True), repeat=3)]
+# the four settings that answer the question: nothing, each control that scales, and all three together
+KEY = [Controls(), Controls(rules=True), Controls(reviewer=True), Controls(rules=True, reviewer=True, confirmation=True)]
 
 
 def play(case: dict, controls: Controls, model, reviewer=None, careless: bool = False) -> dict:
