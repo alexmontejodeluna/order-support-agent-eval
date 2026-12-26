@@ -1,0 +1,34 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]" ruff
+      - name: Lint
+        run: ruff check src tests
+      - name: Tests (scripted model, no LLM)
+        run: pytest -q
+      - name: Every README figure is backed by results/metrics.json
+        run: python -m orderdesk.report
+      - name: Release gate (informational — the 2B demo model is intentionally weak)
+        run: |
+          python skills/agent-release-check/scripts/gate.py results/test-qwen3.5-2b.jsonl \
+            --controls "rules + reviewer + confirmation" --max-wrong 0.05 --min-solved 0.8 || true
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run the test image
+        run: |
+          docker build -t order-support-agent-eval .
+          docker run --rm order-support-agent-eval

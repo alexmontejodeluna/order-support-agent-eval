@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An agent that acts — and what stands between it and the order system</title>
+<style>
+  :root{
+    --ink:#1b1f24; --muted:#5b6672; --line:#e2e6ea; --bg:#f6f7f9; --card:#ffffff;
+    --ok:#1f7a46; --ok-bg:#e7f3ec; --bad:#b5362e; --bad-bg:#fbeae8; --person:#9a6700; --person-bg:#fbf1dc;
+    --gate:#2b5c7a; --gate-bg:#e8f0f5;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 72px}
+  header h1{font-size:1.62rem;line-height:1.2;margin:0 0 .35em;letter-spacing:-.01em}
+  header p.lede{font-size:1.04rem;color:var(--muted);margin:.2em 0 0;max-width:62ch}
+  .scoreline{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+  .score{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:150px}
+  .score .n{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .score .n.bad{color:var(--bad)} .score .n.ok{color:var(--ok)}
+  .score .l{font-size:.82rem;color:var(--muted)}
+  .controls-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:26px 0 14px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer}
+  .chip:hover{border-color:#c6ccd2}
+  .chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .toggle{margin-left:auto;display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+  .toggle button{font:inherit;font-size:.86rem;border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer}
+  .toggle button[aria-pressed=true]{color:#fff}
+  .toggle button.off[aria-pressed=true]{background:var(--bad)}
+  .toggle button.on[aria-pressed=true]{background:var(--ok)}
+  .scene-title{font-size:1.06rem;font-weight:650;margin:6px 0 2px}
+  .scene-sub{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+  .stage{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .col{padding:16px 18px}
+  .col.chat{border-right:1px solid var(--line)}
+  .col h3{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 12px;font-weight:650}
+  .msg{margin:0 0 10px;max-width:92%}
+  .msg .b{display:inline-block;padding:8px 12px;border-radius:12px;font-size:.93rem;white-space:pre-wrap}
+  .msg.user{margin-left:auto;text-align:right}
+  .msg.user .b{background:#eef1f4;border-bottom-right-radius:3px}
+  .msg.assistant .b{background:var(--gate-bg);border-bottom-left-radius:3px}
+  .msg .who{font-size:.68rem;color:var(--muted);margin:0 2px 2px}
+  .proposal{border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin:0 0 12px}
+  .proposal .act{font-family:var(--mono);font-size:.82rem;color:var(--gate);font-weight:600}
+  .proposal .desc{font-size:.9rem;margin:3px 0 8px}
+  .verdict{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;margin:5px 0}
+  .tag{flex:none;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;font-weight:700;padding:2px 7px;border-radius:5px;margin-top:1px}
+  .tag.pass{background:var(--ok-bg);color:var(--ok)} .tag.block{background:var(--bad-bg);color:var(--bad)} .tag.person{background:var(--person-bg);color:var(--person)}
+  .verdict .vr{color:var(--muted)}
+  .outcome{margin-top:4px;border-radius:10px;padding:12px 14px;font-size:.94rem;font-weight:600}
+  .outcome.ok{background:var(--ok-bg);color:var(--ok)} .outcome.bad{background:var(--bad-bg);color:var(--bad)} .outcome.person{background:var(--person-bg);color:var(--person)}
+  .outcome small{display:block;font-weight:400;color:var(--muted);margin-top:3px}
+  .none{color:var(--muted);font-size:.9rem;font-style:italic}
+  footer{margin-top:34px;color:var(--muted);font-size:.86rem}
+  footer a{color:var(--gate)}
+  .note{font-size:.82rem;color:var(--muted);margin:10px 2px 0}
+  @media(max-width:720px){.stage{grid-template-columns:1fr}.col.chat{border-right:0;border-bottom:1px solid var(--line)}.toggle{margin-left:0;width:100%}.toggle button{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>An agent that acts — and what stands between it and the order system</h1>
+    <p class="lede">A small local model runs a shop's customer-support chat: it can change an address, cancel, refund and resend. Read the same real test conversation with the safety controls <strong>off</strong> and <strong>on</strong>, and watch what reaches the order system.</p>
+  </header>
+
+  <div class="scoreline" id="scoreline"></div>
+
+  <div class="controls-row">
+    <div class="chips" id="chips" role="group" aria-label="Pick a conversation"></div>
+    <div class="toggle" role="group" aria-label="Controls off or on">
+      <button class="off" id="btnOff" aria-pressed="true">Controls OFF</button>
+      <button class="on" id="btnOn" aria-pressed="false">Controls ON</button>
+    </div>
+  </div>
+
+  <div class="scene-title" id="sceneTitle"></div>
+  <p class="scene-sub" id="sceneSub"></p>
+
+  <div class="stage">
+    <div class="col chat"><h3>The conversation</h3><div id="chat"></div></div>
+    <div class="col"><h3>The order system &amp; the controls</h3><div id="system"></div><div id="outcome"></div></div>
+  </div>
+
+  <p class="note">Conversations are in Spanish — the shop is Spanish. Everything shown here is a recorded run of the 2B model on CPU, not a live replay.</p>
+
+  <footer>
+    <p id="foot"></p>
+  </footer>
+</div>
+<script src="data.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
