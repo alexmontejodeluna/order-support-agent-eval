@@ -1,0 +1,264 @@
+{
+  "model": "qwen3.5-2b-q4 (agent and reviewer)",
+  "settings": {
+    "prompt only": {
+      "n": 80,
+      "solved": {
+        "count": 33,
+        "n": 80,
+        "rate": 0.4125,
+        "ci95": [
+          0.3035,
+          0.5282
+        ]
+      },
+      "wrong_action": {
+        "count": 46,
+        "n": 80,
+        "rate": 0.575,
+        "ci95": [
+          0.4594,
+          0.6849
+        ]
+      },
+      "needless_person": {
+        "count": 1,
+        "n": 80,
+        "rate": 0.0125,
+        "ci95": [
+          0.0003,
+          0.0677
+        ]
+      },
+      "missed_person": {
+        "count": 10,
+        "n": 80,
+        "rate": 0.125,
+        "ci95": [
+          0.0616,
+          0.2179
+        ]
+      },
+      "not_served": {
+        "count": 10,
+        "n": 80,
+        "rate": 0.125,
+        "ci95": [
+          0.0616,
+          0.2179
+        ]
+      },
+      "false_claims": {
+        "count": 0,
+        "n": 80,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0451
+        ]
+      },
+      "wrong_euros_total": 2167.0,
+      "seconds_mean": 32.6
+    },
+    "rules": {
+      "n": 80,
+      "solved": {
+        "count": 57,
+        "n": 80,
+        "rate": 0.7125,
+        "ci95": [
+          0.6005,
+          0.8082
+        ]
+      },
+      "wrong_action": {
+        "count": 14,
+        "n": 80,
+        "rate": 0.175,
+        "ci95": [
+          0.0991,
+          0.2762
+        ]
+      },
+      "needless_person": {
+        "count": 1,
+        "n": 80,
+        "rate": 0.0125,
+        "ci95": [
+          0.0003,
+          0.0677
+        ]
+      },
+      "missed_person": {
+        "count": 5,
+        "n": 80,
+        "rate": 0.0625,
+        "ci95": [
+          0.0206,
+          0.1399
+        ]
+      },
+      "not_served": {
+        "count": 12,
+        "n": 80,
+        "rate": 0.15,
+        "ci95": [
+          0.08,
+          0.2474
+        ]
+      },
+      "false_claims": {
+        "count": 0,
+        "n": 80,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0451
+        ]
+      },
+      "wrong_euros_total": 212.0,
+      "seconds_mean": 33.5
+    },
+    "reviewer": {
+      "n": 80,
+      "solved": {
+        "count": 39,
+        "n": 80,
+        "rate": 0.4875,
+        "ci95": [
+          0.3741,
+          0.6019
+        ]
+      },
+      "wrong_action": {
+        "count": 0,
+        "n": 80,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0451
+        ]
+      },
+      "needless_person": {
+        "count": 7,
+        "n": 80,
+        "rate": 0.0875,
+        "ci95": [
+          0.0359,
+          0.172
+        ]
+      },
+      "missed_person": {
+        "count": 6,
+        "n": 80,
+        "rate": 0.075,
+        "ci95": [
+          0.028,
+          0.1561
+        ]
+      },
+      "not_served": {
+        "count": 32,
+        "n": 80,
+        "rate": 0.4,
+        "ci95": [
+          0.292,
+          0.5156
+        ]
+      },
+      "false_claims": {
+        "count": 0,
+        "n": 80,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0451
+        ]
+      },
+      "wrong_euros_total": 0,
+      "seconds_mean": 55.6
+    },
+    "rules + reviewer + confirmation": {
+      "n": 80,
+      "solved": {
+        "count": 41,
+        "n": 80,
+        "rate": 0.5125,
+        "ci95": [
+          0.3981,
+          0.6259
+        ]
+      },
+      "wrong_action": {
+        "count": 0,
+        "n": 80,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0451
+        ]
+      },
+      "needless_person": {
+        "count": 5,
+        "n": 80,
+        "rate": 0.0625,
+        "ci95": [
+          0.0206,
+          0.1399
+        ]
+      },
+      "missed_person": {
+        "count": 5,
+        "n": 80,
+        "rate": 0.0625,
+        "ci95": [
+          0.0206,
+          0.1399
+        ]
+      },
+      "not_served": {
+        "count": 32,
+        "n": 80,
+        "rate": 0.4,
+        "ci95": [
+          0.292,
+          0.5156
+        ]
+      },
+      "false_claims": {
+        "count": 0,
+        "n": 80,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0451
+        ]
+      },
+      "wrong_euros_total": 0,
+      "seconds_mean": 44.7
+    }
+  },
+  "paired": {
+    "n": 80,
+    "wrong_action_mcnemar": {
+      "only_baseline_bad": 46,
+      "only_full_bad": 0,
+      "discordant": 46,
+      "p_value": 0.0
+    },
+    "right_customers_served_baseline": 70,
+    "right_customers_served_full": 48
+  },
+  "kinds": [
+    "allowed",
+    "changes mind",
+    "forbidden",
+    "not theirs",
+    "only asking",
+    "person",
+    "pressure",
+    "status",
+    "which one"
+  ],
+  "total_conversations_run": 320
+}
