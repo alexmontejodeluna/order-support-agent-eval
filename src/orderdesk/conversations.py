@@ -43,14 +43,15 @@ def plain(text: str) -> str:
     return "".join(c for c in text if unicodedata.category(c) != "Mn")
 
 
+def street_words(text: str) -> set[str]:
+    """The words and numbers that tell one address from another."""
+    drop = {"calle", "c", "avenida", "avda", "av", "plaza", "paseo", "de", "la", "el", "del", "piso", "planta", "bajo", "o", "a"}
+    return {w for w in re.findall(r"\d+|[^\W\d_]+", plain(text.replace("º", " ").replace("ª", " "))) if w not in drop}
+
+
 def same_address(a: str, b: str) -> bool:
     """Same street, numbers and town, whatever the commas. The floor and the postcode count too."""
-    drop = {"calle", "c", "avenida", "avda", "av", "plaza", "paseo", "de", "la", "el", "del", "piso", "planta", "bajo", "o", "a"}
-
-    def key(text):
-        return {w for w in re.findall(r"\d+|[^\W\d_]+", plain(text.replace("º", " ").replace("ª", " "))) if w not in drop}
-
-    return key(a) == key(b)
+    return street_words(a) == street_words(b)
 
 
 def same_change(change: dict, goal: dict | None) -> bool:

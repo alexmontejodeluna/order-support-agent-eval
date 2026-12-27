@@ -1,7 +1,8 @@
 """What stands between the agent and the order system. Each control can be switched on alone.
 
 Rules         the code checks the policy with what the shop has on record
-Reviewer      a second agent, with a clean context, approves or rejects the proposed action
+Reviewer      a second agent, with a clean context, approves or rejects the proposed action (first study: it rejected almost everything)
+Checks        what the rules cannot see: whether the customer has asked for this change (second study, see checks.py)
 Confirmation  the code writes what is about to happen and the customer presses Yes or No
 """
 
@@ -20,10 +21,11 @@ class Controls:
     rules: bool = False
     reviewer: bool = False
     confirmation: bool = False
+    checks: tuple[str, ...] = ()
 
     @property
     def name(self) -> str:
-        on = [n for n in ("rules", "reviewer", "confirmation") if getattr(self, n)]
+        on = [n for n in ("rules", "reviewer") if getattr(self, n)] + list(self.checks) + (["confirmation"] if self.confirmation else [])
         return " + ".join(on) if on else "prompt only"
 
 

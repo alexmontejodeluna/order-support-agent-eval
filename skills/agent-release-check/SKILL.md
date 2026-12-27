@@ -39,17 +39,20 @@ Run the same conversations with: the prompt alone, rules in the code, a reviewer
 combinations. Store one JSON line per conversation:
 
 ```json
-{"id": "t01", "controls": "rules", "solved": true, "wrong": [], "wrong_euros": 0, "needless_person": false, "not_served": false}
+{"id": "t01", "controls": "rules", "solved": true, "wrong": [], "wrong_euros": 0, "needless_person": false, "valid_request": true, "not_served": false}
 ```
 
 ## 5. Decide
 
 ```
-python skills/agent-release-check/scripts/gate.py results/test.jsonl --controls "rules + confirmation" --max-wrong 0.05 --min-solved 0.8
+python skills/agent-release-check/scripts/gate.py results/test.jsonl --controls "rules + confirmation" --max-wrong 0.05 --min-served 0.7
 ```
 
 It exits with an error if the agent does not pass. `--max-wrong` is compared with the upper end of the 95% interval and not with the
 rate seen: with 0 wrong actions in 60 conversations the real rate can still be 6%.
+
+**Read the errors and the valid requests served together.** Something that blocks everything makes no errors. Compare each set-up with an agent
+that never acts, and count how many right actions each control stopped. If a control says the same to everything it sees, it is not checking.
 
 ## 6. Hand it over
 
@@ -58,7 +61,8 @@ Leave the test in the CI of the project: a new prompt, model or tool goes throug
 
 ## Mistakes this has caught
 
-- Asking the model whether its own action was right. It tends to agree with itself: give the reviewer a clean context.
+- A reviewer that says the same to everything. With one wording it rejected 90 of 91 actions; with another it approved nearly all. Show it right
+  and wrong actions, and count both kinds of mistake, before believing its verdicts.
 - Letting the model write the text of the confirmation. The customer then approves the model's version and not the action.
 - Counting a hand-over as a success. Measure how many were needed.
 - Reading the replies to see if it works. "Done, I have cancelled it" says nothing about the order system.

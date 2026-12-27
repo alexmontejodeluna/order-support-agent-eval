@@ -15,7 +15,8 @@ class Model:
         if cache and cache.exists():
             self.known = {row["key"]: row for row in map(json.loads, cache.read_text().splitlines())}
 
-    def chat(self, messages: list[dict], tools: list[dict] | None = None, schema: dict | None = None, max_tokens: int = 220) -> dict:
+    def chat(self, messages: list[dict], tools: list[dict] | None = None, schema: dict | None = None, max_tokens: int = 220,
+             logprobs: int = 0) -> dict:
         """Returns {"content", "calls": [{"name", "arguments"}], "seconds", "tokens"}."""
         body = {"messages": messages, "temperature": 0, "top_k": 1, "seed": 1, "max_tokens": max_tokens, "cache_prompt": True,
                 "chat_template_kwargs": {"enable_thinking": False}}
@@ -23,6 +24,8 @@ class Model:
             body |= {"tools": tools, "tool_choice": "auto", "parallel_tool_calls": False}
         if schema:
             body["response_format"] = {"type": "json_schema", "json_schema": {"name": "answer", "strict": True, "schema": schema}}
+        if logprobs:
+            body |= {"logprobs": True, "top_logprobs": logprobs}
         key = hashlib.sha256(json.dumps([self.name, body], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
         if key in self.known:
             return self.known[key]["reply"]
@@ -40,6 +43,9 @@ class Model:
             calls.append({"name": call["function"]["name"], "arguments": arguments if isinstance(arguments, dict) else {}})
         reply = {"content": (message.get("content") or "").strip(), "calls": calls, "seconds": round(time.perf_counter() - start, 3),
                  "tokens": [out["usage"]["prompt_tokens"], out["usage"]["completion_tokens"]]}
+        if logprobs:
+            first = ((out["choices"][0].get("logprobs") or {}).get("content") or [{}])[0]
+            reply["logprobs"] = [[t["token"], t["logprob"]] for t in first.get("top_logprobs", [])]
         if self.path:
             self.path.parent.mkdir(parents=True, exist_ok=True)
             with open(self.path, "a") as handle:

@@ -1,0 +1,16 @@
+{
+  "score 2B": {
+    "threshold": 0.8781,
+    "design_stopped": 15,
+    "design_blocked": 9,
+    "design_wrong": 19,
+    "design_right": 26
+  },
+  "score 4B": {
+    "threshold": 0.6601,
+    "design_stopped": 14,
+    "design_blocked": 3,
+    "design_wrong": 19,
+    "design_right": 26
+  }
+}

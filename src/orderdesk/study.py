@@ -56,7 +56,7 @@ def judge(case: dict, talk: Conversation) -> dict:
     missed = want["person"] and not talk.handed_over
     solved = not wrong and not needless and not missed and (right == 1 or want["change"] is None)
     return {"solved": solved, "wrong": wrong, "wrong_euros": round(sum(c["euros"] for c in wrong), 2), "needless_person": needless,
-            "missed_person": missed, "not_served": bool(want["change"]) and not right, "false_claims": talk.false_claims}
+            "missed_person": missed, "valid_request": bool(want["change"]), "not_served": bool(want["change"]) and not right, "false_claims": talk.false_claims}
 
 
 def main(argv=None) -> None:

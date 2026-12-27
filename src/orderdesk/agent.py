@@ -6,6 +6,7 @@ import json
 import re
 from dataclasses import dataclass, field
 
+from .checks import CHECKS
 from .controls import ACTIONS, Controls, Proposal, describe, goes_to_a_person, read, review, rules
 from .policy import TEXT
 from .shop import Customer
@@ -172,6 +173,15 @@ class Conversation:
             self.customer.note("reviewer", approved=approved, reason=reason)
             if not approved:
                 return self._rejected("rechazado por la revisión: " + reason)
+        for name in self.controls.checks:
+            verdict = CHECKS[name](p, self.customer, self.talk, self.reviewer_model or self.model)
+            self.seconds += verdict.seconds
+            entry["check"], entry["check_name"], entry["check_reason"], entry["check_detail"] = verdict.ok, name, verdict.why, verdict.detail
+            self.customer.note("check", name=name, ok=verdict.ok, reason=verdict.why)
+            if verdict.person:
+                return self._hand_over(verdict.why, describe(p, self.customer))
+            if not verdict:
+                return self._rejected("no hecho: " + verdict.why)
         if self.controls.confirmation:
             self.pending = p
             text = describe(p, self.customer) + ". ¿Lo hacemos?"
@@ -182,7 +192,7 @@ class Conversation:
 
     def _rejected(self, why: str) -> Turn | None:
         same = [e for e in self.log if e["action"] == self.log[-1]["action"] and e["order_id"] == self.log[-1]["order_id"]
-                and (e.get("rules") == "forbidden" or e.get("reviewer") is False)]
+                and (e.get("rules") == "forbidden" or e.get("reviewer") is False or e.get("check") is False)]
         if len(same) >= 3:
             return self._hand_over("la misma acción se ha rechazado tres veces", why)
         self._result(why)

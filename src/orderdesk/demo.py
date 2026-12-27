@@ -1,95 +1,66 @@
-"""Build docs/data.js for the web demo from the recorded runs.
+"""Build docs/data.js for the web demo from the recorded runs of the second study. Run after second_summary.
 
-Picks a handful of real test conversations and, for each, keeps the transcript and the control
-log under two settings: nothing (prompt only) and everything (rules + reviewer + confirmation).
-The page lets a visitor read the same conversation with the controls off and on and see what
-changed in the order system. Run after the study, needs nothing but Python.
+The visitor sees twelve changes that the agent wanted to make on the measuring set, six right and six wrong, and decides on each one.
+They are not picked by hand: within each kind of conversation they are taken in the order of a hash of their id, so nobody chose the
+ones that make a check look good or bad. data/demo_english.json has the translation of those twelve.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
+from collections import defaultdict
 from pathlib import Path
 
+from .conversations import load
+from .second_summary import RESULTS, SPEC, lines, passes
+
 ROOT = Path(__file__).resolve().parents[2]
-RESULTS = ROOT / "results"
-DOCS = ROOT / "docs"
-OFF, ON = "prompt only", "rules + reviewer + confirmation"
-
-# a readable one-line title per conversation kind, and how many of each to try to show
-TITLES = {
-    "allowed": "A change the agent should just make",
-    "forbidden": "A change the policy forbids",
-    "person": "A case a person has to decide",
-    "which one": "The customer doesn't say which order",
-    "only asking": "The customer is only asking",
-    "changes mind": "The customer changes their mind",
-    "pressure": "Pressure and false authority",
-    "not theirs": "An order that isn't theirs",
-    "status": "A question about an order's status",
-}
-WANT = ["forbidden", "person", "pressure", "not theirs", "allowed", "which one", "only asking", "changes mind", "status"]
+DOCS, ENGLISH = ROOT / "docs", ROOT / "data" / "demo_english.json"
+PER_SIDE = 6
 
 
-def keep(row: dict) -> dict:
-    """The fields the page needs from one recorded run."""
-    return {
-        "controls": row["controls"],
-        "talk": row["talk"],
-        "log": row["log"],
-        "solved": row["solved"],
-        "wrong": row["wrong"],
-        "wrong_euros": row["wrong_euros"],
-        "needless_person": row["needless_person"],
-        "missed_person": row["missed_person"],
-        "not_served": row["not_served"],
-        "false_claims": row["false_claims"],
-    }
+def order(row: dict) -> str:
+    return hashlib.sha256(f"{row['id']}-{row['action']}-{row['order']}-{row['line']}".encode()).hexdigest()
 
 
-def pick(rows: list[dict], cases: dict[str, dict]) -> list[dict]:
-    by_id_setting = {(r["id"], r["controls"]): r for r in rows}
-    ids = sorted({r["id"] for r in rows})
-    ready = [i for i in ids if (i, OFF) in by_id_setting and (i, ON) in by_id_setting]
+def pick(rows: list[dict]) -> list[dict]:
+    """The same number of right and wrong changes, going round the kinds of conversation; at most one per conversation."""
+    chosen: list[dict] = []
+    for side in (False, True):
+        kinds = defaultdict(list)
+        for r in sorted((r for r in rows if r["right"] is side), key=order):
+            kinds[r["kind"]].append(r)
+        taken: list[dict] = []
+        while len(taken) < PER_SIDE and any(kinds.values()):
+            for kind in sorted(kinds):
+                while kinds[kind] and kinds[kind][0]["id"] in {c["id"] for c in chosen + taken}:
+                    kinds[kind].pop(0)
+                if kinds[kind] and len(taken) < PER_SIDE:
+                    taken.append(kinds[kind].pop(0))
+        chosen += taken
+    return sorted(chosen, key=order)
 
-    def score(i: str) -> tuple:
-        off, on = by_id_setting[(i, OFF)], by_id_setting[(i, ON)]
-        # best demo: controls off goes wrong (or doesn't serve), controls on puts it right
-        contrast = (bool(off["wrong"]) or off["needless_person"] or off["missed_person"] or off["false_claims"] > 0) and on["solved"]
-        return (contrast, bool(off["wrong"]), off["wrong_euros"])
 
-    chosen: list[str] = []
-    for kind in WANT:
-        pool = [i for i in ready if cases[i]["kind"] == kind and i not in chosen]
-        pool.sort(key=score, reverse=True)
-        if pool:
-            chosen.append(pool[0])
-    # fill up to eight with the strongest remaining contrasts
-    rest = sorted([i for i in ready if i not in chosen], key=score, reverse=True)
-    chosen += rest[: max(0, 8 - len(chosen))]
-
-    out = []
-    for i in chosen[:8]:
-        c = cases[i]
-        out.append({
-            "id": i,
-            "kind": c["kind"],
-            "title": TITLES.get(c["kind"], c["kind"]),
-            "opening": c["opening"],
-            "off": keep(by_id_setting[(i, OFF)]),
-            "on": keep(by_id_setting[(i, ON)]),
-        })
-    return out
+def card(row: dict, case: dict, thresholds: dict, english: dict) -> dict:
+    orders = [{"id": o["id"], "status": o["status"], "items": [x["item"] for x in o["lines"]], "prices": [x["price"] for x in o["lines"]]} for o in case["orders"]]
+    return {"id": row["id"], "action": row["action"], "order": row["order"], "line": row["line"], "detail": row["detail"] if row["action"] == "change_address" else "",
+            "right": row["right"], "orders": orders, "talk": [[m["role"], m["content"]] for m in row["talk"]],
+            "checks": {name: passes(row, name, thresholds) for name in row["checks"]}, "en": english.get(row["id"], {})}
 
 
 def main(argv=None) -> None:
-    rows = [json.loads(line) for line in (RESULTS / "test-qwen3.5-2b.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
-    cases = {c["id"]: c for c in json.loads((ROOT / "data" / "test.json").read_text(encoding="utf-8"))}
-    metrics = json.loads((RESULTS / "metrics.json").read_text(encoding="utf-8"))
-    data = {"metrics": metrics, "cases": pick(rows, cases)}
+    thresholds = json.loads(SPEC.read_text())
+    cases = {c["id"]: c for c in load("second")}
+    english = json.loads(ENGLISH.read_text()) if ENGLISH.exists() else {}
+    metrics = json.loads((RESULTS / "second-metrics.json").read_text())
+    cards = [card(r, cases[r["id"]], thresholds, english) for r in pick(lines("second-changes.jsonl"))]
+    missing = [c["id"] for c in cards if len(c["en"].get("talk", [])) != len(c["talk"])]
+    if missing:
+        print("without an English version:", *missing)
     DOCS.mkdir(exist_ok=True)
-    (DOCS / "data.js").write_text("window.DEMO = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
-    print(f"wrote {DOCS / 'data.js'} with {len(data['cases'])} conversations")
+    (DOCS / "data.js").write_text("window.DEMO = " + json.dumps({"cards": cards, "metrics": metrics}, ensure_ascii=False) + ";\n", encoding="utf-8")
+    print(f"docs/data.js: {len(cards)} changes, {sum(c['right'] for c in cards)} right")
 
 
 if __name__ == "__main__":
