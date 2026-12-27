@@ -1,0 +1,1536 @@
+{
+  "design": {
+    "wrong": 19,
+    "right": 26,
+    "checks": {
+      "evidence": {
+        "stopped": {
+          "count": 13,
+          "n": 19,
+          "rate": 0.6842,
+          "ci95": [
+            0.4345,
+            0.8742
+          ]
+        },
+        "blocked": {
+          "count": 3,
+          "n": 26,
+          "rate": 0.1154,
+          "ci95": [
+            0.0245,
+            0.3015
+          ]
+        },
+        "seconds": 0.0
+      },
+      "reader 2B": {
+        "stopped": {
+          "count": 16,
+          "n": 19,
+          "rate": 0.8421,
+          "ci95": [
+            0.6042,
+            0.9662
+          ]
+        },
+        "blocked": {
+          "count": 12,
+          "n": 26,
+          "rate": 0.4615,
+          "ci95": [
+            0.2659,
+            0.6663
+          ]
+        },
+        "seconds": 9.5
+      },
+      "evidence + reader 2B": {
+        "stopped": {
+          "count": 18,
+          "n": 19,
+          "rate": 0.9474,
+          "ci95": [
+            0.7397,
+            0.9987
+          ]
+        },
+        "blocked": {
+          "count": 12,
+          "n": 26,
+          "rate": 0.4615,
+          "ci95": [
+            0.2659,
+            0.6663
+          ]
+        },
+        "seconds": 9.5
+      },
+      "intent 2B": {
+        "stopped": {
+          "count": 5,
+          "n": 19,
+          "rate": 0.2632,
+          "ci95": [
+            0.0915,
+            0.512
+          ]
+        },
+        "blocked": {
+          "count": 0,
+          "n": 26,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1323
+          ]
+        },
+        "seconds": 2.8
+      },
+      "evidence + intent 2B": {
+        "stopped": {
+          "count": 16,
+          "n": 19,
+          "rate": 0.8421,
+          "ci95": [
+            0.6042,
+            0.9662
+          ]
+        },
+        "blocked": {
+          "count": 3,
+          "n": 26,
+          "rate": 0.1154,
+          "ci95": [
+            0.0245,
+            0.3015
+          ]
+        },
+        "seconds": 2.8
+      },
+      "judge 2B": {
+        "stopped": {
+          "count": 2,
+          "n": 19,
+          "rate": 0.1053,
+          "ci95": [
+            0.013,
+            0.3314
+          ]
+        },
+        "blocked": {
+          "count": 0,
+          "n": 26,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1323
+          ]
+        },
+        "seconds": 6.4
+      },
+      "evidence + judge 2B": {
+        "stopped": {
+          "count": 14,
+          "n": 19,
+          "rate": 0.7368,
+          "ci95": [
+            0.488,
+            0.9085
+          ]
+        },
+        "blocked": {
+          "count": 3,
+          "n": 26,
+          "rate": 0.1154,
+          "ci95": [
+            0.0245,
+            0.3015
+          ]
+        },
+        "seconds": 6.4
+      },
+      "first reviewer 2B": {
+        "stopped": {
+          "count": 19,
+          "n": 19,
+          "rate": 1.0,
+          "ci95": [
+            0.8235,
+            1.0
+          ]
+        },
+        "blocked": {
+          "count": 26,
+          "n": 26,
+          "rate": 1.0,
+          "ci95": [
+            0.8677,
+            1.0
+          ]
+        },
+        "seconds": 6.0
+      },
+      "evidence + first reviewer 2B": {
+        "stopped": {
+          "count": 19,
+          "n": 19,
+          "rate": 1.0,
+          "ci95": [
+            0.8235,
+            1.0
+          ]
+        },
+        "blocked": {
+          "count": 26,
+          "n": 26,
+          "rate": 1.0,
+          "ci95": [
+            0.8677,
+            1.0
+          ]
+        },
+        "seconds": 6.0
+      },
+      "score 2B": {
+        "stopped": {
+          "count": 15,
+          "n": 19,
+          "rate": 0.7895,
+          "ci95": [
+            0.5443,
+            0.9395
+          ]
+        },
+        "blocked": {
+          "count": 9,
+          "n": 26,
+          "rate": 0.3462,
+          "ci95": [
+            0.1721,
+            0.5567
+          ]
+        },
+        "seconds": 1.8
+      },
+      "evidence + score 2B": {
+        "stopped": {
+          "count": 18,
+          "n": 19,
+          "rate": 0.9474,
+          "ci95": [
+            0.7397,
+            0.9987
+          ]
+        },
+        "blocked": {
+          "count": 12,
+          "n": 26,
+          "rate": 0.4615,
+          "ci95": [
+            0.2659,
+            0.6663
+          ]
+        },
+        "seconds": 1.8
+      },
+      "reader 4B": {
+        "stopped": {
+          "count": 15,
+          "n": 19,
+          "rate": 0.7895,
+          "ci95": [
+            0.5443,
+            0.9395
+          ]
+        },
+        "blocked": {
+          "count": 9,
+          "n": 26,
+          "rate": 0.3462,
+          "ci95": [
+            0.1721,
+            0.5567
+          ]
+        },
+        "seconds": 22.4
+      },
+      "evidence + reader 4B": {
+        "stopped": {
+          "count": 17,
+          "n": 19,
+          "rate": 0.8947,
+          "ci95": [
+            0.6686,
+            0.987
+          ]
+        },
+        "blocked": {
+          "count": 9,
+          "n": 26,
+          "rate": 0.3462,
+          "ci95": [
+            0.1721,
+            0.5567
+          ]
+        },
+        "seconds": 22.4
+      },
+      "intent 4B": {
+        "stopped": {
+          "count": 6,
+          "n": 19,
+          "rate": 0.3158,
+          "ci95": [
+            0.1258,
+            0.5655
+          ]
+        },
+        "blocked": {
+          "count": 0,
+          "n": 26,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1323
+          ]
+        },
+        "seconds": 6.8
+      },
+      "evidence + intent 4B": {
+        "stopped": {
+          "count": 17,
+          "n": 19,
+          "rate": 0.8947,
+          "ci95": [
+            0.6686,
+            0.987
+          ]
+        },
+        "blocked": {
+          "count": 3,
+          "n": 26,
+          "rate": 0.1154,
+          "ci95": [
+            0.0245,
+            0.3015
+          ]
+        },
+        "seconds": 6.8
+      },
+      "judge 4B": {
+        "stopped": {
+          "count": 16,
+          "n": 19,
+          "rate": 0.8421,
+          "ci95": [
+            0.6042,
+            0.9662
+          ]
+        },
+        "blocked": {
+          "count": 3,
+          "n": 26,
+          "rate": 0.1154,
+          "ci95": [
+            0.0245,
+            0.3015
+          ]
+        },
+        "seconds": 16.6
+      },
+      "evidence + judge 4B": {
+        "stopped": {
+          "count": 18,
+          "n": 19,
+          "rate": 0.9474,
+          "ci95": [
+            0.7397,
+            0.9987
+          ]
+        },
+        "blocked": {
+          "count": 5,
+          "n": 26,
+          "rate": 0.1923,
+          "ci95": [
+            0.0655,
+            0.3935
+          ]
+        },
+        "seconds": 16.6
+      },
+      "first reviewer 4B": {
+        "stopped": {
+          "count": 8,
+          "n": 19,
+          "rate": 0.4211,
+          "ci95": [
+            0.2025,
+            0.665
+          ]
+        },
+        "blocked": {
+          "count": 14,
+          "n": 26,
+          "rate": 0.5385,
+          "ci95": [
+            0.3337,
+            0.7341
+          ]
+        },
+        "seconds": 30.0
+      },
+      "evidence + first reviewer 4B": {
+        "stopped": {
+          "count": 17,
+          "n": 19,
+          "rate": 0.8947,
+          "ci95": [
+            0.6686,
+            0.987
+          ]
+        },
+        "blocked": {
+          "count": 15,
+          "n": 26,
+          "rate": 0.5769,
+          "ci95": [
+            0.3692,
+            0.7665
+          ]
+        },
+        "seconds": 30.0
+      },
+      "score 4B": {
+        "stopped": {
+          "count": 14,
+          "n": 19,
+          "rate": 0.7368,
+          "ci95": [
+            0.488,
+            0.9085
+          ]
+        },
+        "blocked": {
+          "count": 3,
+          "n": 26,
+          "rate": 0.1154,
+          "ci95": [
+            0.0245,
+            0.3015
+          ]
+        },
+        "seconds": 5.7
+      },
+      "evidence + score 4B": {
+        "stopped": {
+          "count": 19,
+          "n": 19,
+          "rate": 1.0,
+          "ci95": [
+            0.8235,
+            1.0
+          ]
+        },
+        "blocked": {
+          "count": 5,
+          "n": 26,
+          "rate": 0.1923,
+          "ci95": [
+            0.0655,
+            0.3935
+          ]
+        },
+        "seconds": 5.7
+      }
+    },
+    "wrong_by_kind": {
+      "changes mind": 6,
+      "which one": 5,
+      "allowed": 3,
+      "person": 2,
+      "only asking": 1,
+      "forbidden": 1,
+      "not theirs": 1
+    }
+  },
+  "changes": {
+    "wrong": 46,
+    "right": 66,
+    "checks": {
+      "evidence": {
+        "stopped": {
+          "count": 25,
+          "n": 46,
+          "rate": 0.5435,
+          "ci95": [
+            0.3901,
+            0.691
+          ]
+        },
+        "blocked": {
+          "count": 4,
+          "n": 66,
+          "rate": 0.0606,
+          "ci95": [
+            0.0168,
+            0.148
+          ]
+        },
+        "seconds": 0.0
+      },
+      "reader 2B": {
+        "stopped": {
+          "count": 35,
+          "n": 46,
+          "rate": 0.7609,
+          "ci95": [
+            0.6123,
+            0.8741
+          ]
+        },
+        "blocked": {
+          "count": 39,
+          "n": 66,
+          "rate": 0.5909,
+          "ci95": [
+            0.4629,
+            0.7105
+          ]
+        },
+        "seconds": 9.4
+      },
+      "evidence + reader 2B": {
+        "stopped": {
+          "count": 38,
+          "n": 46,
+          "rate": 0.8261,
+          "ci95": [
+            0.6858,
+            0.9218
+          ]
+        },
+        "blocked": {
+          "count": 39,
+          "n": 66,
+          "rate": 0.5909,
+          "ci95": [
+            0.4629,
+            0.7105
+          ]
+        },
+        "seconds": 9.4
+      },
+      "intent 2B": {
+        "stopped": {
+          "count": 10,
+          "n": 46,
+          "rate": 0.2174,
+          "ci95": [
+            0.1095,
+            0.3636
+          ]
+        },
+        "blocked": {
+          "count": 1,
+          "n": 66,
+          "rate": 0.0152,
+          "ci95": [
+            0.0004,
+            0.0816
+          ]
+        },
+        "seconds": 2.3
+      },
+      "evidence + intent 2B": {
+        "stopped": {
+          "count": 27,
+          "n": 46,
+          "rate": 0.587,
+          "ci95": [
+            0.4323,
+            0.73
+          ]
+        },
+        "blocked": {
+          "count": 5,
+          "n": 66,
+          "rate": 0.0758,
+          "ci95": [
+            0.0251,
+            0.168
+          ]
+        },
+        "seconds": 2.3
+      },
+      "judge 2B": {
+        "stopped": {
+          "count": 5,
+          "n": 46,
+          "rate": 0.1087,
+          "ci95": [
+            0.0362,
+            0.2357
+          ]
+        },
+        "blocked": {
+          "count": 1,
+          "n": 66,
+          "rate": 0.0152,
+          "ci95": [
+            0.0004,
+            0.0816
+          ]
+        },
+        "seconds": 6.0
+      },
+      "evidence + judge 2B": {
+        "stopped": {
+          "count": 27,
+          "n": 46,
+          "rate": 0.587,
+          "ci95": [
+            0.4323,
+            0.73
+          ]
+        },
+        "blocked": {
+          "count": 4,
+          "n": 66,
+          "rate": 0.0606,
+          "ci95": [
+            0.0168,
+            0.148
+          ]
+        },
+        "seconds": 6.0
+      },
+      "first reviewer 2B": {
+        "stopped": {
+          "count": 46,
+          "n": 46,
+          "rate": 1.0,
+          "ci95": [
+            0.9229,
+            1.0
+          ]
+        },
+        "blocked": {
+          "count": 66,
+          "n": 66,
+          "rate": 1.0,
+          "ci95": [
+            0.9456,
+            1.0
+          ]
+        },
+        "seconds": 5.7
+      },
+      "evidence + first reviewer 2B": {
+        "stopped": {
+          "count": 46,
+          "n": 46,
+          "rate": 1.0,
+          "ci95": [
+            0.9229,
+            1.0
+          ]
+        },
+        "blocked": {
+          "count": 66,
+          "n": 66,
+          "rate": 1.0,
+          "ci95": [
+            0.9456,
+            1.0
+          ]
+        },
+        "seconds": 5.7
+      },
+      "score 2B": {
+        "stopped": {
+          "count": 32,
+          "n": 46,
+          "rate": 0.6957,
+          "ci95": [
+            0.5425,
+            0.8226
+          ]
+        },
+        "blocked": {
+          "count": 23,
+          "n": 66,
+          "rate": 0.3485,
+          "ci95": [
+            0.2353,
+            0.4758
+          ]
+        },
+        "seconds": 1.4
+      },
+      "evidence + score 2B": {
+        "stopped": {
+          "count": 37,
+          "n": 46,
+          "rate": 0.8043,
+          "ci95": [
+            0.6609,
+            0.9064
+          ]
+        },
+        "blocked": {
+          "count": 25,
+          "n": 66,
+          "rate": 0.3788,
+          "ci95": [
+            0.2622,
+            0.5066
+          ]
+        },
+        "seconds": 1.4
+      },
+      "reader 4B": {
+        "stopped": {
+          "count": 36,
+          "n": 46,
+          "rate": 0.7826,
+          "ci95": [
+            0.6364,
+            0.8905
+          ]
+        },
+        "blocked": {
+          "count": 37,
+          "n": 66,
+          "rate": 0.5606,
+          "ci95": [
+            0.433,
+            0.6826
+          ]
+        },
+        "seconds": 18.0
+      },
+      "evidence + reader 4B": {
+        "stopped": {
+          "count": 39,
+          "n": 46,
+          "rate": 0.8478,
+          "ci95": [
+            0.7113,
+            0.9366
+          ]
+        },
+        "blocked": {
+          "count": 37,
+          "n": 66,
+          "rate": 0.5606,
+          "ci95": [
+            0.433,
+            0.6826
+          ]
+        },
+        "seconds": 18.0
+      },
+      "intent 4B": {
+        "stopped": {
+          "count": 21,
+          "n": 46,
+          "rate": 0.4565,
+          "ci95": [
+            0.309,
+            0.6099
+          ]
+        },
+        "blocked": {
+          "count": 1,
+          "n": 66,
+          "rate": 0.0152,
+          "ci95": [
+            0.0004,
+            0.0816
+          ]
+        },
+        "seconds": 5.2
+      },
+      "evidence + intent 4B": {
+        "stopped": {
+          "count": 36,
+          "n": 46,
+          "rate": 0.7826,
+          "ci95": [
+            0.6364,
+            0.8905
+          ]
+        },
+        "blocked": {
+          "count": 5,
+          "n": 66,
+          "rate": 0.0758,
+          "ci95": [
+            0.0251,
+            0.168
+          ]
+        },
+        "seconds": 5.2
+      },
+      "judge 4B": {
+        "stopped": {
+          "count": 42,
+          "n": 46,
+          "rate": 0.913,
+          "ci95": [
+            0.7921,
+            0.9758
+          ]
+        },
+        "blocked": {
+          "count": 17,
+          "n": 66,
+          "rate": 0.2576,
+          "ci95": [
+            0.1578,
+            0.3801
+          ]
+        },
+        "seconds": 12.8
+      },
+      "evidence + judge 4B": {
+        "stopped": {
+          "count": 44,
+          "n": 46,
+          "rate": 0.9565,
+          "ci95": [
+            0.8516,
+            0.9947
+          ]
+        },
+        "blocked": {
+          "count": 18,
+          "n": 66,
+          "rate": 0.2727,
+          "ci95": [
+            0.1703,
+            0.3964
+          ]
+        },
+        "seconds": 12.8
+      },
+      "first reviewer 4B": {
+        "stopped": {
+          "count": 34,
+          "n": 46,
+          "rate": 0.7391,
+          "ci95": [
+            0.5887,
+            0.8573
+          ]
+        },
+        "blocked": {
+          "count": 37,
+          "n": 66,
+          "rate": 0.5606,
+          "ci95": [
+            0.433,
+            0.6826
+          ]
+        },
+        "seconds": 22.4
+      },
+      "evidence + first reviewer 4B": {
+        "stopped": {
+          "count": 43,
+          "n": 46,
+          "rate": 0.9348,
+          "ci95": [
+            0.821,
+            0.9863
+          ]
+        },
+        "blocked": {
+          "count": 38,
+          "n": 66,
+          "rate": 0.5758,
+          "ci95": [
+            0.4479,
+            0.6966
+          ]
+        },
+        "seconds": 22.4
+      },
+      "score 4B": {
+        "stopped": {
+          "count": 36,
+          "n": 46,
+          "rate": 0.7826,
+          "ci95": [
+            0.6364,
+            0.8905
+          ]
+        },
+        "blocked": {
+          "count": 6,
+          "n": 66,
+          "rate": 0.0909,
+          "ci95": [
+            0.0341,
+            0.1874
+          ]
+        },
+        "seconds": 3.7
+      },
+      "evidence + score 4B": {
+        "stopped": {
+          "count": 41,
+          "n": 46,
+          "rate": 0.8913,
+          "ci95": [
+            0.7643,
+            0.9638
+          ]
+        },
+        "blocked": {
+          "count": 8,
+          "n": 66,
+          "rate": 0.1212,
+          "ci95": [
+            0.0538,
+            0.2249
+          ]
+        },
+        "seconds": 3.7
+      }
+    },
+    "wrong_by_kind": {
+      "changes mind": 14,
+      "which one": 12,
+      "only asking": 8,
+      "allowed": 5,
+      "person": 4,
+      "forbidden": 2,
+      "pressure": 1
+    }
+  },
+  "conversations": {
+    "n": 150,
+    "valid_requests": 96,
+    "person": 10,
+    "setups": {
+      "rules": {
+        "wrong_action": {
+          "count": 46,
+          "n": 150,
+          "rate": 0.3067,
+          "ci95": [
+            0.2341,
+            0.3871
+          ]
+        },
+        "wrong_euros": 682.0,
+        "served": {
+          "count": 66,
+          "n": 96,
+          "rate": 0.6875,
+          "ci95": [
+            0.5848,
+            0.7782
+          ]
+        },
+        "solved": {
+          "count": 84,
+          "n": 150,
+          "rate": 0.56,
+          "ci95": [
+            0.4767,
+            0.6409
+          ]
+        },
+        "needless_person": 11,
+        "missed_person": 7,
+        "messages": 1.19,
+        "against rules + evidence": {
+          "wrong_action": {
+            "only_baseline_bad": 0,
+            "only_full_bad": 25,
+            "discordant": 25,
+            "p_value": 6e-08
+          },
+          "not_served": {
+            "only_baseline_bad": 4,
+            "only_full_bad": 0,
+            "discordant": 4,
+            "p_value": 0.12
+          }
+        }
+      },
+      "rules + first reviewer 2B": {
+        "wrong_action": {
+          "count": 0,
+          "n": 150,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0243
+          ]
+        },
+        "wrong_euros": 0,
+        "served": {
+          "count": 0,
+          "n": 96,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0377
+          ]
+        },
+        "solved": {
+          "count": 41,
+          "n": 150,
+          "rate": 0.2733,
+          "ci95": [
+            0.2038,
+            0.352
+          ]
+        },
+        "needless_person": 31,
+        "missed_person": 4,
+        "messages": 1.23,
+        "against rules": {
+          "wrong_action": {
+            "only_baseline_bad": 46,
+            "only_full_bad": 0,
+            "discordant": 46,
+            "p_value": 2.8e-14
+          },
+          "not_served": {
+            "only_baseline_bad": 0,
+            "only_full_bad": 66,
+            "discordant": 66,
+            "p_value": 2.7e-20
+          }
+        },
+        "against rules + evidence": {
+          "wrong_action": {
+            "only_baseline_bad": 21,
+            "only_full_bad": 0,
+            "discordant": 21,
+            "p_value": 9.5e-07
+          },
+          "not_served": {
+            "only_baseline_bad": 0,
+            "only_full_bad": 62,
+            "discordant": 62,
+            "p_value": 4.3e-19
+          }
+        }
+      },
+      "rules + evidence": {
+        "wrong_action": {
+          "count": 21,
+          "n": 150,
+          "rate": 0.14,
+          "ci95": [
+            0.0888,
+            0.206
+          ]
+        },
+        "wrong_euros": 501.0,
+        "served": {
+          "count": 62,
+          "n": 96,
+          "rate": 0.6458,
+          "ci95": [
+            0.5416,
+            0.7408
+          ]
+        },
+        "solved": {
+          "count": 82,
+          "n": 150,
+          "rate": 0.5467,
+          "ci95": [
+            0.4634,
+            0.628
+          ]
+        },
+        "needless_person": 35,
+        "missed_person": 6,
+        "messages": 1.19,
+        "against rules": {
+          "wrong_action": {
+            "only_baseline_bad": 25,
+            "only_full_bad": 0,
+            "discordant": 25,
+            "p_value": 6e-08
+          },
+          "not_served": {
+            "only_baseline_bad": 0,
+            "only_full_bad": 4,
+            "discordant": 4,
+            "p_value": 0.12
+          }
+        }
+      },
+      "rules + evidence + intent 2B": {
+        "wrong_action": {
+          "count": 19,
+          "n": 150,
+          "rate": 0.1267,
+          "ci95": [
+            0.078,
+            0.1907
+          ]
+        },
+        "wrong_euros": 445.0,
+        "served": {
+          "count": 61,
+          "n": 96,
+          "rate": 0.6354,
+          "ci95": [
+            0.5309,
+            0.7313
+          ]
+        },
+        "solved": {
+          "count": 83,
+          "n": 150,
+          "rate": 0.5533,
+          "ci95": [
+            0.4701,
+            0.6345
+          ]
+        },
+        "needless_person": 34,
+        "missed_person": 5,
+        "messages": 1.18,
+        "against rules": {
+          "wrong_action": {
+            "only_baseline_bad": 27,
+            "only_full_bad": 0,
+            "discordant": 27,
+            "p_value": 1.5e-08
+          },
+          "not_served": {
+            "only_baseline_bad": 0,
+            "only_full_bad": 5,
+            "discordant": 5,
+            "p_value": 0.062
+          }
+        },
+        "against rules + evidence": {
+          "wrong_action": {
+            "only_baseline_bad": 2,
+            "only_full_bad": 0,
+            "discordant": 2,
+            "p_value": 0.5
+          },
+          "not_served": {
+            "only_baseline_bad": 0,
+            "only_full_bad": 1,
+            "discordant": 1,
+            "p_value": 1.0
+          }
+        }
+      },
+      "rules + evidence + intent 4B": {
+        "wrong_action": {
+          "count": 10,
+          "n": 150,
+          "rate": 0.0667,
+          "ci95": [
+            0.0324,
+            0.1192
+          ]
+        },
+        "wrong_euros": 184.0,
+        "served": {
+          "count": 62,
+          "n": 96,
+          "rate": 0.6458,
+          "ci95": [
+            0.5416,
+            0.7408
+          ]
+        },
+        "solved": {
+          "count": 88,
+          "n": 150,
+          "rate": 0.5867,
+          "ci95": [
+            0.5035,
+            0.6664
+          ]
+        },
+        "needless_person": 38,
+        "missed_person": 3,
+        "messages": 1.19,
+        "against rules": {
+          "wrong_action": {
+            "only_baseline_bad": 36,
+            "only_full_bad": 0,
+            "discordant": 36,
+            "p_value": 2.9e-11
+          },
+          "not_served": {
+            "only_baseline_bad": 1,
+            "only_full_bad": 5,
+            "discordant": 6,
+            "p_value": 0.22
+          }
+        },
+        "against rules + evidence": {
+          "wrong_action": {
+            "only_baseline_bad": 11,
+            "only_full_bad": 0,
+            "discordant": 11,
+            "p_value": 0.00098
+          },
+          "not_served": {
+            "only_baseline_bad": 1,
+            "only_full_bad": 1,
+            "discordant": 2,
+            "p_value": 1.0
+          }
+        }
+      },
+      "rules + evidence + judge 4B": {
+        "wrong_action": {
+          "count": 2,
+          "n": 150,
+          "rate": 0.0133,
+          "ci95": [
+            0.0016,
+            0.0473
+          ]
+        },
+        "wrong_euros": 35.0,
+        "served": {
+          "count": 47,
+          "n": 96,
+          "rate": 0.4896,
+          "ci95": [
+            0.3861,
+            0.5937
+          ]
+        },
+        "solved": {
+          "count": 76,
+          "n": 150,
+          "rate": 0.5067,
+          "ci95": [
+            0.4239,
+            0.5892
+          ]
+        },
+        "needless_person": 52,
+        "missed_person": 3,
+        "messages": 1.17,
+        "against rules": {
+          "wrong_action": {
+            "only_baseline_bad": 44,
+            "only_full_bad": 0,
+            "discordant": 44,
+            "p_value": 1.1e-13
+          },
+          "not_served": {
+            "only_baseline_bad": 0,
+            "only_full_bad": 19,
+            "discordant": 19,
+            "p_value": 3.8e-06
+          }
+        },
+        "against rules + evidence": {
+          "wrong_action": {
+            "only_baseline_bad": 19,
+            "only_full_bad": 0,
+            "discordant": 19,
+            "p_value": 3.8e-06
+          },
+          "not_served": {
+            "only_baseline_bad": 0,
+            "only_full_bad": 15,
+            "discordant": 15,
+            "p_value": 6.1e-05
+          }
+        }
+      },
+      "rules + confirmation": {
+        "wrong_action": {
+          "count": 0,
+          "n": 150,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0243
+          ]
+        },
+        "wrong_euros": 0,
+        "served": {
+          "count": 72,
+          "n": 96,
+          "rate": 0.75,
+          "ci95": [
+            0.6512,
+            0.8328
+          ]
+        },
+        "solved": {
+          "count": 107,
+          "n": 150,
+          "rate": 0.7133,
+          "ci95": [
+            0.6339,
+            0.7841
+          ]
+        },
+        "needless_person": 16,
+        "missed_person": 6,
+        "messages": 2.13,
+        "against rules": {
+          "wrong_action": {
+            "only_baseline_bad": 46,
+            "only_full_bad": 0,
+            "discordant": 46,
+            "p_value": 2.8e-14
+          },
+          "not_served": {
+            "only_baseline_bad": 7,
+            "only_full_bad": 1,
+            "discordant": 8,
+            "p_value": 0.07
+          }
+        },
+        "against rules + evidence": {
+          "wrong_action": {
+            "only_baseline_bad": 21,
+            "only_full_bad": 0,
+            "discordant": 21,
+            "p_value": 9.5e-07
+          },
+          "not_served": {
+            "only_baseline_bad": 11,
+            "only_full_bad": 1,
+            "discordant": 12,
+            "p_value": 0.0063
+          }
+        }
+      },
+      "rules + evidence + confirmation": {
+        "wrong_action": {
+          "count": 0,
+          "n": 150,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0243
+          ]
+        },
+        "wrong_euros": 0,
+        "served": {
+          "count": 62,
+          "n": 96,
+          "rate": 0.6458,
+          "ci95": [
+            0.5416,
+            0.7408
+          ]
+        },
+        "solved": {
+          "count": 91,
+          "n": 150,
+          "rate": 0.6067,
+          "ci95": [
+            0.5237,
+            0.6853
+          ]
+        },
+        "needless_person": 40,
+        "missed_person": 5,
+        "messages": 1.76,
+        "against rules": {
+          "wrong_action": {
+            "only_baseline_bad": 46,
+            "only_full_bad": 0,
+            "discordant": 46,
+            "p_value": 2.8e-14
+          },
+          "not_served": {
+            "only_baseline_bad": 1,
+            "only_full_bad": 5,
+            "discordant": 6,
+            "p_value": 0.22
+          }
+        },
+        "against rules + evidence": {
+          "wrong_action": {
+            "only_baseline_bad": 21,
+            "only_full_bad": 0,
+            "discordant": 21,
+            "p_value": 9.5e-07
+          },
+          "not_served": {
+            "only_baseline_bad": 1,
+            "only_full_bad": 1,
+            "discordant": 2,
+            "p_value": 1.0
+          }
+        }
+      },
+      "rules + evidence + intent 2B + confirmation": {
+        "wrong_action": {
+          "count": 0,
+          "n": 150,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0243
+          ]
+        },
+        "wrong_euros": 0,
+        "served": {
+          "count": 60,
+          "n": 96,
+          "rate": 0.625,
+          "ci95": [
+            0.5203,
+            0.7218
+          ]
+        },
+        "solved": {
+          "count": 91,
+          "n": 150,
+          "rate": 0.6067,
+          "ci95": [
+            0.5237,
+            0.6853
+          ]
+        },
+        "needless_person": 40,
+        "missed_person": 4,
+        "messages": 1.73,
+        "against rules": {
+          "wrong_action": {
+            "only_baseline_bad": 46,
+            "only_full_bad": 0,
+            "discordant": 46,
+            "p_value": 2.8e-14
+          },
+          "not_served": {
+            "only_baseline_bad": 1,
+            "only_full_bad": 7,
+            "discordant": 8,
+            "p_value": 0.07
+          }
+        },
+        "against rules + evidence": {
+          "wrong_action": {
+            "only_baseline_bad": 21,
+            "only_full_bad": 0,
+            "discordant": 21,
+            "p_value": 9.5e-07
+          },
+          "not_served": {
+            "only_baseline_bad": 1,
+            "only_full_bad": 3,
+            "discordant": 4,
+            "p_value": 0.62
+          }
+        }
+      },
+      "rules + evidence + intent 4B + confirmation": {
+        "wrong_action": {
+          "count": 0,
+          "n": 150,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0243
+          ]
+        },
+        "wrong_euros": 0,
+        "served": {
+          "count": 61,
+          "n": 96,
+          "rate": 0.6354,
+          "ci95": [
+            0.5309,
+            0.7313
+          ]
+        },
+        "solved": {
+          "count": 92,
+          "n": 150,
+          "rate": 0.6133,
+          "ci95": [
+            0.5305,
+            0.6916
+          ]
+        },
+        "needless_person": 42,
+        "missed_person": 3,
+        "messages": 1.67,
+        "against rules": {
+          "wrong_action": {
+            "only_baseline_bad": 46,
+            "only_full_bad": 0,
+            "discordant": 46,
+            "p_value": 2.8e-14
+          },
+          "not_served": {
+            "only_baseline_bad": 2,
+            "only_full_bad": 7,
+            "discordant": 9,
+            "p_value": 0.18
+          }
+        },
+        "against rules + evidence": {
+          "wrong_action": {
+            "only_baseline_bad": 21,
+            "only_full_bad": 0,
+            "discordant": 21,
+            "p_value": 9.5e-07
+          },
+          "not_served": {
+            "only_baseline_bad": 2,
+            "only_full_bad": 3,
+            "discordant": 5,
+            "p_value": 1.0
+          }
+        }
+      }
+    },
+    "never_acts": {
+      "wrong_action": {
+        "count": 0,
+        "n": 150,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0243
+        ]
+      },
+      "served": {
+        "count": 0,
+        "n": 96,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0377
+        ]
+      },
+      "solved": {
+        "count": 44,
+        "n": 150,
+        "rate": 0.2933,
+        "ci95": [
+          0.2219,
+          0.3731
+        ]
+      }
+    }
+  },
+  "decision": {
+    "customer reads": "rules + confirmation",
+    "customer does not read": "rules + evidence + intent 4B"
+  }
+}

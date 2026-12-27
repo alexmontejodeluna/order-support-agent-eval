@@ -61,3 +61,11 @@ on purpose.
 
 The thresholds of the score come from here (`data_spec/checks.json`). The set-ups that go to whole conversations are the ones in
 `second_study.py`. Nothing changes after this commit until the second set has been measured.
+
+## After measuring
+
+- The decision rule is applied by `second_summary.decide`, not by hand. It gives **rules + confirmation** when customers read, and
+  **rules + evidence + intent 4B** when they do not.
+- One set-up was added after the freeze: rules + evidence + intent 4B + confirmation. It completes the pair with and without confirmation of
+  the set-up chosen for customers who do not read, and it does not change the decision.
+- Evidence + score 4B looked good change by change. It was not one of the frozen set-ups and it has not been run on whole conversations.

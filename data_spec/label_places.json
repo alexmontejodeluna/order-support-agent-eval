@@ -1,1 +1,9 @@
-{}
+{
+  "evidence + intent 4B": [-2, 15, "left"],
+  "score 4B": [9, -11, "left"],
+  "reader 4B": [-9, 0, "right"],
+  "reader 2B": [9, 6, "left"],
+  "first reviewer 4B": [0, -16, "left"],
+  "first reviewer 2B": [-10, 0, "right"],
+  "judge 2B": [9, 0, "left"]
+}

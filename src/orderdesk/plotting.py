@@ -79,7 +79,8 @@ def draw_checks(metrics: dict, out: Path, places: dict | None = None) -> Path:
         x, y = checks[k]["blocked"]["rate"] * 100, checks[k]["stopped"]["rate"] * 100
         ax.scatter(x, y, s=95, color=TAPE if k.startswith("evidence") else "white", edgecolor=NAVY, linewidth=2, zorder=3)
         dx, dy, side = (places or {}).get(k, PLACES["default"])
-        ax.annotate(label(k), (x, y), xytext=(dx, dy), textcoords="offset points", ha=side, va="center", fontsize=10.5, color=NAVY)
+        ax.annotate(label(k), (x, y), xytext=(dx, dy), textcoords="offset points", ha=side, va="center", fontsize=10.5, color=NAVY, zorder=2,
+                    bbox={"facecolor": "white", "edgecolor": "none", "pad": 1})
     ax.set_xlim(-4, 108)
     ax.set_ylim(-5, 107)
     ticks = range(0, 101, 25)

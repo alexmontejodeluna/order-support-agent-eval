@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -72,6 +73,21 @@ def on_conversations(rows: list[dict]) -> dict:
             "never_acts": {"wrong_action": rate(0, len(want)), "served": rate(0, len(valid)), "solved": rate(idle, len(want))}}
 
 
+def decide(setups: dict, reads: bool) -> str:
+    """The decision rule of specs/002, written before measuring. A customer who does not read makes the confirmation worthless, so those set-ups are left out."""
+    wrong, served = {k: d["wrong_action"]["count"] for k, d in setups.items()}, {k: d["served"]["count"] for k, d in setups.items()}
+
+    def earns_its_place(k: str) -> bool:
+        if not re.search(r"\dB", k):
+            return True
+        test = setups[k].get("against rules + evidence", {}).get("wrong_action")
+        return bool(test) and test["p_value"] < 0.05 and wrong[k] < wrong["rules + evidence"]
+
+    names = [k for k in setups if (reads or "confirmation" not in k) and earns_its_place(k)]
+    names = [a for a in names if not any(wrong[b] <= wrong[a] and served[b] >= served[a] and (wrong[b], served[b]) != (wrong[a], served[a]) for b in names)]
+    return min((k for k in names if served[k] >= 0.9 * served["rules"]), key=lambda k: (wrong[k], -served[k]))
+
+
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--threshold", action="store_true")
@@ -85,6 +101,8 @@ def main(argv=None) -> None:
     thresholds = json.loads(SPEC.read_text())
     metrics = {"design": on_changes(lines("design-changes.jsonl"), thresholds), "changes": on_changes(lines("second-changes.jsonl"), thresholds),
                "conversations": on_conversations(lines("second-conversations.jsonl"))}
+    setups = metrics["conversations"]["setups"]
+    metrics["decision"] = {"customer reads": decide(setups, True), "customer does not read": decide(setups, False)}
     (RESULTS / "second-metrics.json").write_text(json.dumps(metrics, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     for part in ("design", "changes"):
         m = metrics[part]
@@ -96,6 +114,7 @@ def main(argv=None) -> None:
     for name, d in c["setups"].items():
         print(f"  {name:52} wrong {d['wrong_action']['count']:3}  served {d['served']['count']:3}  right outcome {d['solved']['count']:3}  "
               f"needless {d['needless_person']:2}  missed {d['missed_person']:2}  messages {d['messages']}")
+    print("\ndecision rule:", metrics["decision"])
 
 
 if __name__ == "__main__":

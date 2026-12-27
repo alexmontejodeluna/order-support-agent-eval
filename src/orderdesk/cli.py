@@ -11,7 +11,7 @@ from .controls import Controls
 from .llm import Model
 from .shop import Shop
 
-PHONE = "34600000000"
+PHONE = "34100000000"
 
 
 def example_shop() -> Shop:

@@ -12,6 +12,7 @@ from orderdesk.checks import NOT_SAID, evidence, intent, judge, probability, rea
 from orderdesk.controls import Controls, Proposal
 from orderdesk.conversations import load
 from orderdesk.proposals import collect
+from orderdesk.second_summary import decide
 from orderdesk.shop import Shop
 from orderdesk.study import play
 
@@ -128,3 +129,21 @@ def test_the_gate_does_not_pass_an_agent_that_blocks_everything(tmp_path):
     wall = gate(tmp_path, not_served=True)
     assert wall.returncode == 1 and "serves 0.0%" in wall.stdout
     assert gate(tmp_path, valid_request=False).returncode == 1
+
+
+def test_the_gate_says_no_to_the_agent_of_the_readme():
+    results = GATE.parents[3] / "results" / "second-conversations.jsonl"
+    for setup, reason in (("rules + confirmation", "it solves 71.3%"), ("rules + first reviewer 2B", "it serves 0.0% of the valid requests")):
+        out = subprocess.run([sys.executable, str(GATE), str(results), "--controls", setup], capture_output=True, text=True)
+        assert out.returncode == 1 and reason in out.stdout
+
+
+def test_the_decision_rule_leaves_out_a_reviewer_that_rejects_everything_and_a_model_that_adds_nothing():
+    def setup(wrong, served, p=None):
+        return {"wrong_action": {"count": wrong}, "served": {"count": served}, "against rules + evidence": {"wrong_action": {"p_value": p}} if p else {}}
+
+    setups = {"rules": setup(40, 60), "rules + first reviewer 2B": setup(0, 0, 0.001), "rules + evidence": setup(20, 58), "rules + evidence + intent 2B": setup(18, 58, 0.5),
+              "rules + confirmation": setup(0, 62)}
+    assert decide(setups, reads=False) == "rules + evidence"
+    assert decide(setups, reads=True) == "rules + confirmation"
+    assert decide({**setups, "rules + evidence + intent 4B": setup(8, 58, 0.001)}, reads=False) == "rules + evidence + intent 4B"

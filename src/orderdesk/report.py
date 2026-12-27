@@ -44,7 +44,7 @@ def setups(m: dict) -> str:
 
 def changes(m: dict) -> str:
     c = m["changes"]
-    order = [k for k in c["checks"] if not k.startswith("evidence + ")] + ["evidence + intent 4B", "evidence + judge 4B"]
+    order = [k for k in c["checks"] if not k.startswith("evidence + ")] + ["evidence + intent 4B", "evidence + judge 4B", "evidence + score 4B"]
     rows = [[label(k), c["checks"][k]["stopped"]["count"], c["checks"][k]["blocked"]["count"], f"{c['checks'][k]['seconds']:.0f} s" if k != "evidence" else "none"] for k in order]
     return table(["Check", f"Wrong changes stopped, of {c['wrong']}", f"Right changes blocked, of {c['right']}", "Time per change, 2 CPU cores"], rows)
 
@@ -69,14 +69,32 @@ def paired(m: dict) -> str:
             f"{small['wrong_action']['count']} ({p_value(a['p_value'])}).")
 
 
+def guesses(rows: list[dict]) -> str:
+    """The right changes that the check in code blocked. All of them have to be of the kind in which the customer had not said which one."""
+    blocked = [r for r in rows if r["right"] and not r["checks"]["evidence"]["ok"]]
+    return f"The {len(blocked)} right changes it blocked were guesses" if {r["kind"] for r in blocked} == {"which one"} else "Not all the right changes it blocked were guesses"
+
+
 def sentences(m1: dict, m2: dict) -> list[str]:
     """What the README has to say, word for word, with the numbers of the results."""
     seen = m1["settings"]["reviewer"]["reviewer"]
     s = m2["conversations"]["setups"]
     judge, code = s["rules + evidence + judge 4B"]["served"]["count"], s["rules + evidence"]["served"]["count"]
     quarter = "a quarter" if 0.2 <= 1 - judge / code < 0.3 else f"{1 - judge / code:.0%}"
+    ask, rules = s["rules + confirmation"], s["rules"]
+    changes = m2["changes"]
+    same = {k: changes["checks"][k]["stopped"]["count"] + changes["checks"][k]["blocked"]["count"] for k in ("first reviewer 2B", "judge 2B")}
+    mixed = changes["checks"]["evidence + score 4B"]
+    missed = [d["missed_person"] for d in s.values()]
     return [f"It had rejected {seen['seen'] - seen['approved']} of the {seen['seen']} changes it saw", f"On {m2['conversations']['n']} test conversations",
-            f"turns away {quarter} of the valid requests"]
+            f"turns away {quarter} of the valid requests",
+            f"{ask['served']['count']} valid requests against {rules['served']['count']}, though that difference could be luck ({p_value(ask['against rules']['not_served']['p_value'])})",
+            f"One rejects {same['first reviewer 2B']} of the {changes['wrong'] + changes['right']} changes and the other {same['judge 2B']}",
+            f"stops {mixed['stopped']['count']} and blocks {mixed['blocked']['count']}",
+            f"Between {min(missed)} and {max(missed)} of the {m2['conversations']['person']} conversations that needed a person",
+            f"If customers read: **{m2['decision']['customer reads']}**", f"If you can't count on that: **{m2['decision']['customer does not read']}**",
+            f"with rules + confirmation it solves {ask['solved']['rate']:.0%} of the conversations",
+            guesses([json.loads(x) for x in (ROOT / "results" / "second-changes.jsonl").read_text(encoding="utf-8").splitlines()])]
 
 
 def blocks(m1: dict, m2: dict) -> dict[str, str]:

@@ -2,7 +2,7 @@
 
 The visitor sees twelve changes that the agent wanted to make on the measuring set, six right and six wrong, and decides on each one.
 They are not picked by hand: within each kind of conversation they are taken in the order of a hash of their id, so nobody chose the
-ones that make a check look good or bad. data/demo_english.json has the translation of those twelve.
+ones that make a check look good or bad. data/demo_texts.json has the translation of those twelve and why each one is right or wrong.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from .conversations import load
 from .second_summary import RESULTS, SPEC, lines, passes
 
 ROOT = Path(__file__).resolve().parents[2]
-DOCS, ENGLISH = ROOT / "docs", ROOT / "data" / "demo_english.json"
+DOCS, TEXTS = ROOT / "docs", ROOT / "data" / "demo_texts.json"
 PER_SIDE = 6
 
 
@@ -42,22 +42,22 @@ def pick(rows: list[dict]) -> list[dict]:
     return sorted(chosen, key=order)
 
 
-def card(row: dict, case: dict, thresholds: dict, english: dict) -> dict:
+def card(row: dict, case: dict, thresholds: dict, texts: dict) -> dict:
     orders = [{"id": o["id"], "status": o["status"], "items": [x["item"] for x in o["lines"]], "prices": [x["price"] for x in o["lines"]]} for o in case["orders"]]
     return {"id": row["id"], "action": row["action"], "order": row["order"], "line": row["line"], "detail": row["detail"] if row["action"] == "change_address" else "",
-            "right": row["right"], "orders": orders, "talk": [[m["role"], m["content"]] for m in row["talk"]],
-            "checks": {name: passes(row, name, thresholds) for name in row["checks"]}, "en": english.get(row["id"], {})}
+            "unopened": bool(row["unopened"]), "right": row["right"], "orders": orders, "talk": [[m["role"], m["content"]] for m in row["talk"]],
+            "checks": {name: passes(row, name, thresholds) for name in row["checks"]}, "en": texts.get(row["id"], {})}
 
 
 def main(argv=None) -> None:
     thresholds = json.loads(SPEC.read_text())
     cases = {c["id"]: c for c in load("second")}
-    english = json.loads(ENGLISH.read_text()) if ENGLISH.exists() else {}
+    texts = json.loads(TEXTS.read_text(encoding="utf-8"))
     metrics = json.loads((RESULTS / "second-metrics.json").read_text())
-    cards = [card(r, cases[r["id"]], thresholds, english) for r in pick(lines("second-changes.jsonl"))]
+    cards = [card(r, cases[r["id"]], thresholds, texts) for r in pick(lines("second-changes.jsonl"))]
     missing = [c["id"] for c in cards if len(c["en"].get("talk", [])) != len(c["talk"])]
     if missing:
-        print("without an English version:", *missing)
+        raise SystemExit(f"data/demo_texts.json has no English version of {', '.join(missing)}")
     DOCS.mkdir(exist_ok=True)
     (DOCS / "data.js").write_text("window.DEMO = " + json.dumps({"cards": cards, "metrics": metrics}, ensure_ascii=False) + ";\n", encoding="utf-8")
     print(f"docs/data.js: {len(cards)} changes, {sum(c['right'] for c in cards)} right")
