@@ -21,6 +21,19 @@
           0.6849
         ]
       },
+      "served": {
+        "count": 23,
+        "n": 33,
+        "rate": 0.697,
+        "ci95": [
+          0.5129,
+          0.8441
+        ]
+      },
+      "reviewer": {
+        "seen": 0,
+        "approved": 0
+      },
       "needless_person": {
         "count": 1,
         "n": 80,
@@ -79,6 +92,19 @@
           0.0991,
           0.2762
         ]
+      },
+      "served": {
+        "count": 21,
+        "n": 33,
+        "rate": 0.6364,
+        "ci95": [
+          0.4512,
+          0.796
+        ]
+      },
+      "reviewer": {
+        "seen": 0,
+        "approved": 0
       },
       "needless_person": {
         "count": 1,
@@ -139,6 +165,19 @@
           0.0451
         ]
       },
+      "served": {
+        "count": 1,
+        "n": 33,
+        "rate": 0.0303,
+        "ci95": [
+          0.0008,
+          0.1576
+        ]
+      },
+      "reviewer": {
+        "seen": 91,
+        "approved": 1
+      },
       "needless_person": {
         "count": 7,
         "n": 80,
@@ -198,6 +237,19 @@
           0.0451
         ]
       },
+      "served": {
+        "count": 1,
+        "n": 33,
+        "rate": 0.0303,
+        "ci95": [
+          0.0008,
+          0.1576
+        ]
+      },
+      "reviewer": {
+        "seen": 38,
+        "approved": 1
+      },
       "needless_person": {
         "count": 5,
         "n": 80,
@@ -238,13 +290,22 @@
       "seconds_mean": 44.7
     }
   },
+  "never_acts": {
+    "count": 35,
+    "n": 80,
+    "rate": 0.4375,
+    "ci95": [
+      0.3268,
+      0.553
+    ]
+  },
   "paired": {
     "n": 80,
     "wrong_action_mcnemar": {
       "only_baseline_bad": 46,
       "only_full_bad": 0,
       "discordant": 46,
-      "p_value": 0.0
+      "p_value": 2.8e-14
     },
     "right_customers_served_baseline": 70,
     "right_customers_served_full": 48

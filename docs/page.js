@@ -32,8 +32,8 @@
       c.appendChild(num); c.appendChild(el("div", "l", l)); box.appendChild(c);
     }
     if (off) card(off.wrong_action.count + "/" + off.n, "wrong changes with the prompt alone", "bad");
-    if (on) card(on.wrong_action.count + "/" + on.n, "wrong changes with all three controls", "ok");
-    if (on) card(pct(on.solved.rate), "requests the controlled agent still solves", "ok");
+    if (on) card(on.wrong_action.count + "/" + on.n, "wrong changes with all three controls", "");
+    if (on) card(on.served.count + "/" + on.served.n, "valid requests served with all three: the reviewer rejects almost everything", "bad");
   }
 
   function chips() {

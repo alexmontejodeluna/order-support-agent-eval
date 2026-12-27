@@ -24,7 +24,7 @@ GREEN, RED, GREY, INK = "#2f7d4f", "#b23b3b", "#9aa0a6", "#20242a"
 def draw(metrics: dict, out: Path) -> Path:
     order = [n for n in ("prompt only", "rules", "reviewer", "rules + reviewer + confirmation") if n in metrics["settings"]]
     s = metrics["settings"]
-    solved = [s[n]["solved"]["rate"] * 100 for n in order]
+    solved = [s[n]["served"]["rate"] * 100 for n in order]
     wrong = [s[n]["wrong_action"]["rate"] * 100 for n in order]
     wrong_hi = [s[n]["wrong_action"]["ci95"][1] * 100 for n in order]
     labels = [SHORT.get(n, n) for n in order]
@@ -32,7 +32,7 @@ def draw(metrics: dict, out: Path) -> Path:
     w = 0.38
 
     fig, ax = plt.subplots(figsize=(8.2, 4.6), dpi=150)
-    b1 = ax.bar([i - w / 2 for i in x], solved, w, color=GREEN, label="conversations solved")
+    b1 = ax.bar([i - w / 2 for i in x], solved, w, color=GREEN, label="valid requests served")
     b2 = ax.bar([i + w / 2 for i in x], wrong, w, color=RED, label="made a wrong change")
     # 95% upper bound as a thin whisker on the wrong-action bars
     for i, (lo, hi) in enumerate(zip(wrong, wrong_hi, strict=True)):
@@ -46,7 +46,7 @@ def draw(metrics: dict, out: Path) -> Path:
 
     ax.set_xticks(list(x))
     ax.set_xticklabels(labels, fontsize=10.5)
-    ax.set_ylabel("share of the test conversations", fontsize=10)
+    ax.set_ylabel("%", fontsize=10)
     ax.set_ylim(0, 100)
     n = metrics["settings"][order[0]]["n"]
     ax.set_title(f"A customer-support agent that acts: what the controls change ({n} test conversations)", fontsize=11.5, color=INK)

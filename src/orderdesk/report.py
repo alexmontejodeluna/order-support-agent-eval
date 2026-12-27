@@ -27,16 +27,18 @@ def allowed(metrics: dict) -> set[str]:
     for d in metrics["settings"].values():
         ok |= pct(d["solved"]["rate"]) | pct(d["wrong_action"]["rate"])
         ok |= pct(d["wrong_action"]["ci95"][1]) | pct(d["not_served"]["rate"])
-        for key in ("solved", "wrong_action", "needless_person", "missed_person", "not_served", "false_claims"):
+        for key in ("solved", "wrong_action", "served", "needless_person", "missed_person", "not_served", "false_claims"):
             ok.add(str(d[key]["count"]))
-            ok.add(f"{d[key]['count']}/{d['n']}")
+            ok.add(f"{d[key]['count']}/{d[key]['n']}")
         ok.add(str(d["n"]))
+        ok |= pct(d["served"]["rate"]) | {str(d["reviewer"]["seen"]), str(d["reviewer"]["approved"]), f"{d['reviewer']['approved']}/{d['reviewer']['seen']}"}
         if d["seconds_mean"] is not None:
             ok.add(f"{d['seconds_mean']:.0f}")
             ok.add(f"{d['seconds_mean']:.0f} s")
             ok.add(f"{round(d['seconds_mean'])}")
         we = d["wrong_euros_total"]
         ok |= {f"{we:.0f}", f"{we:.2f}", f"{we:.0f} €", f"{we:.2f} €"}
+    ok |= pct(metrics["never_acts"]["rate"]) | {f"{metrics['never_acts']['count']}/{metrics['never_acts']['n']}"}
     p = metrics["paired"]
     ok |= {str(p["n"]), str(p["right_customers_served_baseline"]), str(p["right_customers_served_full"])}
     m = p["wrong_action_mcnemar"]

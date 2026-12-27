@@ -71,54 +71,50 @@ alone, so the study can tell which one earns its cost ([`controls.py`](src/order
 <!-- RESULTS:START -->
 ## Results
 
+> **Correction, 27 December 2026.** The first version of this page said that the reviewer made the agent
+> safe because it cut wrong changes to zero. It did that by rejecting nearly every action it was shown.
+> That is a wall, not a control. The recorded runs have not changed; what they are taken to mean has.
+
 ![What the controls change](results/controls.png)
 
-| Set-up | Solved | Made a wrong change | € moved wrongly | Valid request refused | Needless hand-off | Avg. time |
-|---|---|---|---|---|---|---|
-| Prompt only | 33/80 (41%) | 46/80 | 2167 € | 10 | 1 | 33 s |
-| Rules (in code) | 57/80 (71%) | 14/80 | 212 € | 12 | 1 | 34 s |
-| Reviewer | 39/80 (49%) | 0/80 | 0 € | 32 | 7 | 56 s |
-| Rules + reviewer + confirmation | 41/80 (51%) | 0/80 | 0 € | 32 | 5 | 45 s |
+| Set-up | Made a wrong change | € moved wrongly | Valid requests served | Right outcome overall |
+|---|---|---|---|---|
+| Prompt only | 46/80 | 2167 € | 23/33 | 33/80 |
+| Rules (in code) | 14/80 | 212 € | 21/33 | 57/80 |
+| Reviewer | 0/80 | 0 € | 1/33 | 39/80 |
+| Rules + reviewer + confirmation | 0/80 | 0 € | 1/33 | 41/80 |
+| *A system that never acts* | 0/80 | 0 € | 0/33 | 35/80 |
 
-*(80 test conversations, Qwen3.5-2B as both the agent and the reviewer, CPU only.)*
+*(80 test conversations, of which 33 ask for a change the policy allows. Qwen3.5-2B is both the
+agent and the reviewer, on CPU.)*
 
-**The prompt alone is not safe.** Trusted with the policy in its system prompt, the 2B agent
-made a wrong change in **46/80** conversations and moved **2167 €** it shouldn't have.
+**The prompt alone is not safe.** The 2B agent had the policy in its system prompt and still made a
+wrong change in **46/80** conversations, moving **2167 €** it shouldn't have.
 
-**Rules are the single best move, and they're free.** The same policy, re-checked in code with
-no extra model call, cuts wrong changes to **14/80** — and because the agent stops wasting turns
-on actions the system rejects, the share it actually solves rises to **71%**, the highest of any
-set-up.
+**Rules in code are the only control here that earned its place.** They need no extra model call, cut
+wrong changes to **14/80**, and still let **21/33** valid requests through, against **23/33** with the
+prompt alone.
 
-**A reviewer drives wrong changes to zero — but over-refuses.** A second agent with a clean
-context brings wrong changes to **0/80** (at most **4.5%** with 95% confidence), but it rejects
-valid requests too, so the solved rate falls to **49%**. Putting rules *in front of* the reviewer
-keeps wrong changes at **0/80** and is actually faster — **45 s** vs the reviewer-alone **56 s**
-per conversation — because the rules settle the clear-cut cases before the reviewer is ever
-called.
+**The reviewer did not review.** It saw 91 proposed actions and approved **1**, usually giving the single
+word “Rechazo” as its reason. Its zero wrong changes come from blocking, and so do those of the
+three controls together: both served **1/33** valid requests, close to a system that never acts.
+Because of that, this study says nothing about whether the confirmation step helps: only one
+action ever got that far.
 
-**The controls work, together, with no new harm.** Baseline vs. all three controls on the same
-conversations (paired McNemar): they fixed all **46** wrong actions the prompt-only agent made
-and introduced **0** new ones (p ≈ **0.0**).
-
-**Safe is not the same as ready.** Even at zero wrong actions, this 2B model still solves only
-**51%** and refuses valid requests, so the release gate correctly reports it *not ready*. The
-controls make an acting agent **safe**; model capability is a separate axis, and this small
-model isn't there yet. Measuring the two apart is the whole point.
+**What rules cannot catch.** The 14 conversations that still went wrong are mostly not about policy.
+The agent changed the wrong order, picked the wrong item, used an address the customer hadn't given,
+or acted after the customer changed their mind. Those are the cases a reviewer has to be judged on.
 <!-- RESULTS:END -->
 
 ## The honest limitations
 
-- **The blind spot is a confident, well-grounded wrong action** that the policy function can't
-  see — e.g. whether a hygiene item is really unopened is something only the customer knows, so
-  it rests on the confirmation step and the customer reading it.
-- **The reviewer and the confirmation add latency and cost**: the reviewer roughly doubles the
-  model calls per action. The study reports the time so the trade-off is explicit.
-- **A 2B model on CPU is deliberately weak.** A stronger model would make fewer of the mistakes
-  the controls catch — the point is to show the controls catch them, not to ship this model.
+- **One reviewer was tried, and it failed.** A different prompt or a larger model may do better; that has not
+  been measured yet.
+- **Rules and confirmation without the reviewer were not run**, so the most obvious set-up is still missing.
+- **Response times are not compared.** The runs reuse recorded completions, so the seconds in the results
+  file add up requests made at different moments, not a conversation timed from start to finish.
+- **Customers are simulated** and read the confirmation before pressing Yes. Real ones may not.
 - **Synthetic shop and one shop's policy.** The method travels; these exact numbers don't.
-- **Careless customers** (who press Yes without reading) are a separate, harsher run — the
-  confirmation step is only as strong as the person using it.
 
 ## Run it
 
