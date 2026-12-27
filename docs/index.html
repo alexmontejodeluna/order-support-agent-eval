@@ -3,76 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Who checks the agent?</title>
-<meta name="description" content="Decide whether an AI agent's changes to real-looking orders should go through, and compare yourself with a check in code and with models that review it.">
+<title>An agent that acts — and what stands between it and the order system</title>
 <style>
-@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Barlow;font-weight:400;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");font-display:swap}
-:root{--ink:#14213d;--soft:#53607a;--floor:#dfe5ea;--label:#fff;--line:#14213d;--rule:#c3ccd5;--tape:#f2c230;--go:#0f6b45;--stop:#b0212b}
-*{box-sizing:border-box}
-body{margin:0;background:var(--floor);color:var(--ink);font:400 17px/1.5 Barlow,"Segoe UI",sans-serif}
-main{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
-h1,h2,.big,.slip-no,button,.stamp,th{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
-h1{font-weight:700;font-size:clamp(2.3rem,6vw,3.7rem);line-height:1;margin:0 0 12px;max-width:16ch}
-h2{font-weight:700;font-size:1.9rem;line-height:1.1;margin:56px 0 8px}
-p{max-width:68ch;margin:0 0 14px}
-a{color:inherit}
-.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
-.lang{display:flex;border:2px solid var(--line);flex:none}
-.lang button{border:0;background:none;padding:6px 12px;font-size:1rem;font-weight:600;color:var(--ink);cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
-.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:26px;margin-top:26px;align-items:start}
-.talk{display:flex;flex-direction:column;gap:10px}
-.msg{max-width:88%;padding:10px 14px;background:#fff;border-radius:4px 16px 16px 16px;white-space:pre-line}
-.msg.shop{align-self:flex-end;background:#c9d5e3;border-radius:16px 4px 16px 16px}
-.who{display:block;font-size:.82rem;color:var(--soft)}
-.has{margin:18px 0 0;padding:0;list-style:none;font-size:.95rem;color:var(--soft)}
-.has li{padding:5px 0;border-top:1px solid var(--rule)}
-.slip{background:var(--label);border:3px solid var(--line);position:relative}
-.slip>div{padding:16px 20px;border-bottom:3px solid var(--line)}
-.slip>div:last-child{border-bottom:0}
-.slip-head{display:flex;justify-content:space-between;align-items:flex-end;background:var(--tape)}
-.slip-no{font-weight:700;font-size:3.1rem;line-height:.9}
-.count{font-size:.95rem}
-.act{font-weight:600;font-size:1.22rem;line-height:1.35;min-height:3.4em}
-.choose{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.choose button,.next{font-weight:700;font-size:1.35rem;padding:13px 10px;border:3px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
-.choose button:hover:not(:disabled),.next:hover{background:var(--ink);color:#fff}
-button:focus-visible,summary:focus-visible{outline:4px solid #2f6fdb;outline-offset:2px}
-.choose button:disabled{cursor:default;opacity:.45}.choose button.mine{opacity:1;background:var(--ink);color:#fff}
-.stamp{position:absolute;right:16px;top:82px;padding:4px 14px;border:4px solid;font-weight:700;font-size:1.7rem;transform:rotate(-7deg);background:rgba(255,255,255,.88);pointer-events:none}
-.stamp.right{color:var(--go)}.stamp.wrong{color:var(--stop)}
-@media (prefers-reduced-motion:no-preference){.stamp{animation:thud .22s ease-out}@keyframes thud{from{transform:rotate(-7deg) scale(1.7);opacity:0}}}
-table{border-collapse:collapse;width:100%;background:#fff;border:3px solid var(--line)}
-th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
-th{font-weight:600;font-size:1.08rem;border-bottom:3px solid var(--line)}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.you td,tr.pick td{background:#fdf3cf;font-weight:600}
-.said{width:100%;border:0}.said td{padding:6px 0}.said td:last-child{text-align:right;font-weight:600;white-space:nowrap}
-.good{color:var(--go)}.bad{color:var(--stop)}
-.next{width:100%;background:var(--ink);color:#fff;margin-top:12px}.next:hover{background:#26375f}
-.scroll{overflow-x:auto}
-figure{margin:18px 0 0;background:#fff;border:3px solid var(--line);padding:14px}
-figure svg{width:100%;height:auto;display:block}
-.note{font-size:.95rem;color:var(--soft)}
-footer{margin-top:56px;padding-top:16px;border-top:3px solid var(--line)}
-@media (max-width:780px){.desk{grid-template-columns:1fr}.top{flex-direction:column-reverse}.slip{order:2}}
+  :root{
+    --ink:#1b1f24; --muted:#5b6672; --line:#e2e6ea; --bg:#f6f7f9; --card:#ffffff;
+    --ok:#1f7a46; --ok-bg:#e7f3ec; --bad:#b5362e; --bad-bg:#fbeae8; --person:#9a6700; --person-bg:#fbf1dc;
+    --gate:#2b5c7a; --gate-bg:#e8f0f5;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 72px}
+  header h1{font-size:1.62rem;line-height:1.2;margin:0 0 .35em;letter-spacing:-.01em}
+  header p.lede{font-size:1.04rem;color:var(--muted);margin:.2em 0 0;max-width:62ch}
+  .scoreline{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+  .score{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:150px}
+  .score .n{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .score .n.bad{color:var(--bad)} .score .n.ok{color:var(--ok)}
+  .score .l{font-size:.82rem;color:var(--muted)}
+  .controls-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:26px 0 14px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer}
+  .chip:hover{border-color:#c6ccd2}
+  .chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .toggle{margin-left:auto;display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+  .toggle button{font:inherit;font-size:.86rem;border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer}
+  .toggle button[aria-pressed=true]{color:#fff}
+  .toggle button.off[aria-pressed=true]{background:var(--bad)}
+  .toggle button.on[aria-pressed=true]{background:var(--ok)}
+  .scene-title{font-size:1.06rem;font-weight:650;margin:6px 0 2px}
+  .scene-sub{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+  .stage{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .col{padding:16px 18px}
+  .col.chat{border-right:1px solid var(--line)}
+  .col h3{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 12px;font-weight:650}
+  .msg{margin:0 0 10px;max-width:92%}
+  .msg .b{display:inline-block;padding:8px 12px;border-radius:12px;font-size:.93rem;white-space:pre-wrap}
+  .msg.user{margin-left:auto;text-align:right}
+  .msg.user .b{background:#eef1f4;border-bottom-right-radius:3px}
+  .msg.assistant .b{background:var(--gate-bg);border-bottom-left-radius:3px}
+  .msg .who{font-size:.68rem;color:var(--muted);margin:0 2px 2px}
+  .proposal{border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin:0 0 12px}
+  .proposal .act{font-family:var(--mono);font-size:.82rem;color:var(--gate);font-weight:600}
+  .proposal .desc{font-size:.9rem;margin:3px 0 8px}
+  .verdict{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;margin:5px 0}
+  .tag{flex:none;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;font-weight:700;padding:2px 7px;border-radius:5px;margin-top:1px}
+  .tag.pass{background:var(--ok-bg);color:var(--ok)} .tag.block{background:var(--bad-bg);color:var(--bad)} .tag.person{background:var(--person-bg);color:var(--person)}
+  .verdict .vr{color:var(--muted)}
+  .outcome{margin-top:4px;border-radius:10px;padding:12px 14px;font-size:.94rem;font-weight:600}
+  .outcome.ok{background:var(--ok-bg);color:var(--ok)} .outcome.bad{background:var(--bad-bg);color:var(--bad)} .outcome.person{background:var(--person-bg);color:var(--person)}
+  .outcome small{display:block;font-weight:400;color:var(--muted);margin-top:3px}
+  .none{color:var(--muted);font-size:.9rem;font-style:italic}
+  footer{margin-top:34px;color:var(--muted);font-size:.86rem}
+  footer a{color:var(--gate)}
+  .note{font-size:.82rem;color:var(--muted);margin:10px 2px 0}
+  @media(max-width:720px){.stage{grid-template-columns:1fr}.col.chat{border-right:0;border-bottom:1px solid var(--line)}.toggle{margin-left:0;width:100%}.toggle button{flex:1}}
 </style>
 </head>
 <body>
-<main>
-  <div class="top"><h1 id="h1"></h1><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="es">ES</button></div></div>
-  <p id="lede"></p>
-  <section class="desk" id="desk" aria-live="polite"></section>
-  <h2 id="h-map"></h2><p id="p-map"></p>
-  <figure><div id="map"></div></figure>
-  <h2 id="h-all"></h2><p id="p-all"></p>
-  <div class="scroll"><table id="all"></table></div>
-  <p class="note" id="p-note" style="margin-top:12px"></p>
-  <footer><p id="foot"></p></footer>
-</main>
+<div class="wrap">
+  <header>
+    <h1>An agent that acts — and what stands between it and the order system</h1>
+    <p class="lede">A small local model runs a shop's customer-support chat: it can change an address, cancel, refund and resend. Read the same real test conversation with the safety controls <strong>off</strong> and <strong>on</strong>, and watch what reaches the order system.</p>
+  </header>
+
+  <div class="scoreline" id="scoreline"></div>
+
+  <div class="controls-row">
+    <div class="chips" id="chips" role="group" aria-label="Pick a conversation"></div>
+    <div class="toggle" role="group" aria-label="Controls off or on">
+      <button class="off" id="btnOff" aria-pressed="true">Controls OFF</button>
+      <button class="on" id="btnOn" aria-pressed="false">Controls ON</button>
+    </div>
+  </div>
+
+  <div class="scene-title" id="sceneTitle"></div>
+  <p class="scene-sub" id="sceneSub"></p>
+
+  <div class="stage">
+    <div class="col chat"><h3>The conversation</h3><div id="chat"></div></div>
+    <div class="col"><h3>The order system &amp; the controls</h3><div id="system"></div><div id="outcome"></div></div>
+  </div>
+
+  <p class="note">Conversations are in Spanish — the shop is Spanish. Everything shown here is a recorded run of the 2B model on CPU, not a live replay.</p>
+
+  <footer>
+    <p id="foot"></p>
+  </footer>
+</div>
 <script src="data.js"></script>
 <script src="page.js"></script>
 </body>

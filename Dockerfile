@@ -6,6 +6,7 @@ COPY pyproject.toml README.md ./
 COPY src ./src
 COPY tests ./tests
 COPY data ./data
+COPY skills ./skills
 
 RUN pip install --no-cache-dir -e ".[dev]"
 
