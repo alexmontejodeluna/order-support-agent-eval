@@ -31,6 +31,8 @@ SETUPS: dict[str, tuple[Controls, str]] = {  # name: controls, and size of the m
     "rules + confirmation": (Controls(rules=True, confirmation=True), ""),
     "rules + evidence + confirmation": (Controls(rules=True, checks=CODE, confirmation=True), ""),
     "rules + evidence + intent 2B + confirmation": (Controls(rules=True, checks=(*CODE, "intent"), confirmation=True), "2B"),
+    # added after the others had been measured, to complete the pair with and without confirmation of the set-up that was chosen
+    "rules + evidence + intent 4B + confirmation": (Controls(rules=True, checks=(*CODE, "intent"), confirmation=True), "4B"),
 }
 
 

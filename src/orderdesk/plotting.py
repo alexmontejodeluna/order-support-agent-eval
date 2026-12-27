@@ -62,10 +62,46 @@ def draw(metrics: dict, out: Path) -> Path:
     return out
 
 
+NAVY, TAPE, SOFT = "#14213d", "#f2c230", "#53607a"
+# where the name goes, so that no two of them touch: (points to the right, points up, side)
+PLACES = {"default": (9, 0, "left")}
+
+
+def draw_checks(metrics: dict, out: Path, places: dict | None = None) -> Path:
+    """Wrong changes stopped against right changes blocked. A check that says the same to everything is on the diagonal."""
+    from .report import label
+
+    checks = metrics["changes"]["checks"]
+    shown = [k for k in checks if not k.startswith("evidence + ")] + ["evidence + intent 4B"]
+    fig, ax = plt.subplots(figsize=(9.6, 5.6), dpi=150)
+    ax.plot([0, 100], [0, 100], color=SOFT, lw=1, ls=(0, (4, 5)))
+    for k in shown:
+        x, y = checks[k]["blocked"]["rate"] * 100, checks[k]["stopped"]["rate"] * 100
+        ax.scatter(x, y, s=95, color=TAPE if k.startswith("evidence") else "white", edgecolor=NAVY, linewidth=2, zorder=3)
+        dx, dy, side = (places or {}).get(k, PLACES["default"])
+        ax.annotate(label(k), (x, y), xytext=(dx, dy), textcoords="offset points", ha=side, va="center", fontsize=10.5, color=NAVY)
+    ax.set_xlim(-4, 108)
+    ax.set_ylim(-5, 107)
+    ticks = range(0, 101, 25)
+    ax.set_xticks(ticks, [f"{t}%" for t in ticks])
+    ax.set_yticks(ticks, [f"{t}%" for t in ticks])
+    ax.set_xlabel(f"right changes blocked, of {metrics['changes']['right']}", color=SOFT, fontsize=10.5)
+    ax.set_ylabel(f"wrong changes stopped, of {metrics['changes']['wrong']}", color=SOFT, fontsize=10.5)
+    ax.tick_params(length=0, colors=SOFT)
+    ax.spines[:].set_visible(False)
+    ax.grid(color="#dfe5ea", lw=0.8)
+    ax.set_axisbelow(True)
+    fig.tight_layout()
+    fig.savefig(out)
+    plt.close(fig)
+    return out
+
+
 def main(argv=None) -> None:
     metrics = json.loads((RESULTS / "metrics.json").read_text(encoding="utf-8"))
-    p = draw(metrics, RESULTS / "controls.png")
-    print("wrote", p)
+    print("wrote", draw(metrics, RESULTS / "controls.png"))
+    second = json.loads((RESULTS / "second-metrics.json").read_text(encoding="utf-8"))
+    print("wrote", draw_checks(second, RESULTS / "checks.png", json.loads((ROOT / "data_spec" / "label_places.json").read_text())))
 
 
 if __name__ == "__main__":
