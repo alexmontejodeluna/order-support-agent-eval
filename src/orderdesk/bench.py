@@ -26,7 +26,8 @@ SETS = {"design": ("practice", "test"), "second": ("second",)}
 def models(agent_url: str, large_url: str) -> tuple[Model, dict[str, Model]]:
     work = ROOT / "work"
     small, large = "qwen3.5-2b-q4", "qwen3.5-4b-q4"
-    return Model(agent_url, small, work / "agent-2b.jsonl"), {"2B": Model(agent_url, small, work / "checks-2b.jsonl"), "4B": Model(large_url, large, work / "checks-4b.jsonl")}
+    checkers = {"2B": Model(agent_url, small, work / "checks-2b.jsonl", slot=1), "4B": Model(large_url, large, work / "checks-4b.jsonl", slot=1)}
+    return Model(agent_url, small, work / "agent-2b.jsonl", slot=0, varies="Pedidos de este cliente:\n"), checkers
 
 
 def ask_all(item, checkers: dict[str, Model]) -> dict:
